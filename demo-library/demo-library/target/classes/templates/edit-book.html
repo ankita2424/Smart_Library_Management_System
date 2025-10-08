@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Book | Smart Library</title>
+    <link rel="stylesheet" href="/css/edit.css">
+</head>
+<body>
+<header>
+    <h1>📚 Smart Library</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/books">Books</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Add New Book</h2>
+    <p>Fill in all the details below to add a new book to the library.</p>
+</section>
+
+<form th:action="@{/books/add}" th:object="${book}" method="post" class="book-form">
+    <label for="title">Book Title:</label>
+    <input type="text" id="title" th:field="*{title}" placeholder="Book Title" required>
+
+    <label for="author">Author:</label>
+    <input type="text" id="author" th:field="*{author}" placeholder="Author" required>
+
+    <label for="isbn">ISBN Number:</label>
+    <input type="text" id="isbn" th:field="*{isbn}" placeholder="ISBN Number" required>
+
+    <label for="publisher">Publisher:</label>
+    <input type="text" id="publisher" th:field="*{publisher}" placeholder="Publisher" required>
+
+    <label for="publishedYear">Published Year:</label>
+    <input type="number" id="publishedYear" th:field="*{publishedYear}" placeholder="Published Year" required>
+
+    <label for="copies">Number of Copies:</label>
+    <input type="number" id="copies" th:field="*{copies}" placeholder="Number of Copies" required>
+
+    <button type="submit" class="btn">Save Book</button>
+</form>
+
+<footer>
+    <p>© 2025 Smart Library Management | Developed by Ankita Bankar</p>
+</footer>
+</body>
+</html>
